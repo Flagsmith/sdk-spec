@@ -16,5 +16,5 @@ jobs:
     runs-on: ubuntu-latest
     container: docker.io/library/swift:6.1-noble
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: swift test --package-path harness/swift/StepsGenerator

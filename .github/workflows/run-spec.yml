@@ -75,14 +75,14 @@ jobs:
       FLAGSMITH_IMAGE: ${{ inputs.flagsmith-image }}
     steps:
       - name: Check out SDK
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: ${{ inputs.sdk-repository || github.repository }}
           ref: ${{ inputs.sdk-ref }}
           path: sdk
 
       - name: Check out spec
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: ${{ inputs.spec-repository }}
           ref: ${{ inputs.spec-ref }}
@@ -107,7 +107,7 @@ jobs:
           [ -n "$FLAGSMITH_IMAGE" ] || unset FLAGSMITH_IMAGE
           docker compose up --detach --wait --wait-timeout 300
 
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
         with:
           working-directory: spec/runner
 
@@ -129,7 +129,7 @@ jobs:
 
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ inputs.results-name }}
           path: spec-results.xml
